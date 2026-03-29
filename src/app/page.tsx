@@ -1,5 +1,6 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import MainLayout from '@/components/layout/MainLayout';
 import EventCard from '@/components/dashboard/EventCard';
 import { useStore } from '@/store/useStore';
@@ -19,8 +20,15 @@ export default function DashboardPage() {
 
         {/* Event Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+          {events.map((event, i) => (
+            <motion.div
+              key={event.id}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: i * 0.06, ease: 'easeOut' }}
+            >
+              <EventCard event={event} />
+            </motion.div>
           ))}
         </div>
 

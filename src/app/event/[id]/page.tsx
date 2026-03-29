@@ -4,6 +4,7 @@ import { use, useState } from 'react';
 import MainLayout from '@/components/layout/MainLayout';
 import EventInfo from '@/components/event/EventInfo';
 import ImpactMap from '@/components/event/ImpactMap';
+import ImpactTable from '@/components/event/ImpactTable';
 import TradeConstructor from '@/components/event/TradeConstructor';
 import { seedEvents } from '@/data/seed-events';
 import { seedTrades } from '@/data/seed-trades';
@@ -71,9 +72,9 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
           <EventInfo event={event} />
         </div>
 
-        {/* Center — Impact Map */}
-        <div className="flex-1 min-w-0 p-4">
-          <div className="h-full bg-background border border-border rounded-lg overflow-hidden relative">
+        {/* Center — Impact Map + Table */}
+        <div className="flex-1 min-w-0 p-4 flex flex-col gap-3 overflow-y-auto">
+          <div className="flex-1 min-h-[350px] bg-background border border-border rounded-lg overflow-hidden relative">
             <div className="absolute top-3 left-3 z-10">
               <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">Impact Map</span>
               <span className={cn('ml-2 text-[10px] font-medium', scenario === 'yes' ? 'text-positive' : 'text-negative')}>
@@ -106,6 +107,14 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
               </div>
             </div>
             <ImpactMap impacts={event.impacts} scenario={scenario} />
+          </div>
+
+          {/* Impact Table */}
+          <div className="bg-background border border-border rounded-lg overflow-hidden">
+            <div className="px-3 py-2 border-b border-border">
+              <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">Asset Impacts</span>
+            </div>
+            <ImpactTable impacts={event.impacts} scenario={scenario} />
           </div>
         </div>
 
