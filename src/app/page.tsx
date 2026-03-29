@@ -1,34 +1,34 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import MainLayout from '@/components/layout/MainLayout';
 import EventCard from '@/components/dashboard/EventCard';
 import { useStore } from '@/store/useStore';
 
 export default function DashboardPage() {
-  const getFilteredEvents = useStore((s) => s.getFilteredEvents);
-  const events = getFilteredEvents();
+  const allEvents = useStore((s) => s.events);
+  const categoryFilter = useStore((s) => s.categoryFilter);
+  const searchQuery = useStore((s) => s.searchQuery);
+
+  const events = allEvents.filter(e => {
+    if (categoryFilter && e.category !== categoryFilter) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      return e.name.toLowerCase().includes(q) || e.description.toLowerCase().includes(q);
+    }
+    return true;
+  });
 
   return (
     <MainLayout>
       <div className="p-6">
-        {/* Header */}
         <div className="mb-6">
           <h1 className="text-lg font-semibold text-text-primary">Macro Events</h1>
           <p className="text-xs text-text-tertiary mt-0.5">Track event probabilities and their market impact</p>
         </div>
 
-        {/* Event Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {events.map((event, i) => (
-            <motion.div
-              key={event.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: i * 0.06, ease: 'easeOut' }}
-            >
-              <EventCard event={event} />
-            </motion.div>
+          {events.map((event) => (
+            <EventCard key={event.id} event={event} />
           ))}
         </div>
 

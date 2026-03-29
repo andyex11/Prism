@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { analyzeImpact, constructTrade } from '@/lib/claude';
+import { getDemoResponse } from '@/data/demo-responses';
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,21 +10,27 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing thesis' }, { status: 400 });
     }
 
+    // Demo path: instant hardcoded response for known theses
+    const demo = getDemoResponse(thesis);
+    if (demo) {
+      return NextResponse.json(demo);
+    }
+
+    // Live path: call Claude API for unknown theses
     if (!process.env.ANTHROPIC_API_KEY) {
       return NextResponse.json({ error: 'ANTHROPIC_API_KEY not configured' }, { status: 500 });
     }
 
-    // Step 1: Analyze impacts
-    const impacts = await analyzeImpact(thesis);
+    const { signal, impacts } = await analyzeImpact(thesis);
+    const effectiveProbability = signal?.probability ?? probability;
+    const trade = await constructTrade(thesis, impacts, effectiveProbability, capital);
 
-    // Step 2: Construct trade
-    const trade = await constructTrade(thesis, impacts, probability, capital);
-
-    return NextResponse.json({ impacts, trade });
+    return NextResponse.json({ signal, impacts, trade });
   } catch (error) {
-    console.error('Claude API error:', error);
+    const message = error instanceof Error ? error.message : String(error);
+    console.error('Claude API error:', message, error);
     return NextResponse.json(
-      { error: 'Failed to analyze thesis. Check API key and try again.' },
+      { error: `Analysis failed: ${message}` },
       { status: 500 }
     );
   }

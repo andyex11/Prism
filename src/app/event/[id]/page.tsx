@@ -6,16 +6,17 @@ import EventInfo from '@/components/event/EventInfo';
 import ImpactMap from '@/components/event/ImpactMap';
 import ImpactTable from '@/components/event/ImpactTable';
 import TradeConstructor from '@/components/event/TradeConstructor';
-import { seedEvents } from '@/data/seed-events';
 import { seedTrades } from '@/data/seed-trades';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { useStore } from '@/store/useStore';
 
 export default function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [scenario, setScenario] = useState<'yes' | 'no'>('yes');
 
-  const event = seedEvents.find(e => e.id === id);
+  const events = useStore((s) => s.events);
+  const event = events.find(e => e.id === id);
   const trade = seedTrades[id];
 
   if (!event) {
@@ -85,24 +86,24 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
             <div className="absolute bottom-3 left-3 z-10 flex items-center gap-4">
               <div className="flex items-center gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-positive/20 border border-positive/50" />
-                <span className="text-[9px] text-text-muted">Positive</span>
+                <span className="text-[10px] text-text-muted">Positive</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-negative/20 border border-negative/50" />
-                <span className="text-[9px] text-text-muted">Negative</span>
+                <span className="text-[10px] text-text-muted">Negative</span>
               </div>
               <div className="flex items-center gap-3 ml-2">
                 <div className="flex items-center gap-1">
                   <div className="w-4 h-0 border-t-2 border-text-muted" />
-                  <span className="text-[9px] text-text-muted">High</span>
+                  <span className="text-[10px] text-text-muted">High</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <div className="w-4 h-0 border-t-2 border-dashed border-text-muted" />
-                  <span className="text-[9px] text-text-muted">Med</span>
+                  <span className="text-[10px] text-text-muted">Med</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <div className="w-4 h-0 border-t-2 border-dotted border-text-muted" />
-                  <span className="text-[9px] text-text-muted">Low</span>
+                  <span className="text-[10px] text-text-muted">Low</span>
                 </div>
               </div>
             </div>

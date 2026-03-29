@@ -2,8 +2,7 @@
 
 import MainLayout from '@/components/layout/MainLayout';
 import { useStore } from '@/store/useStore';
-import { seedEvents } from '@/data/seed-events';
-import { formatCurrency, formatPercent, cn, getInstrumentLabel } from '@/lib/utils';
+import { formatCurrency, formatPercent, cn } from '@/lib/utils';
 
 const CORRELATIONS: Record<string, Record<string, number>> = {
   'fed-rate-cut-june': { 'us-debt-ceiling': 0.35, 'china-tariffs-60': -0.15, 'russia-ukraine-ceasefire': 0.10, 'oil-above-120': -0.20, 'ai-regulation-eo': 0.05 },
@@ -16,22 +15,21 @@ const CORRELATIONS: Record<string, Record<string, number>> = {
 
 export default function PortfolioPage() {
   const positions = useStore((s) => s.positions);
+  const allEvents = useStore((s) => s.events);
   const removePosition = useStore((s) => s.removePosition);
 
   const totalCapital = positions.reduce((sum, p) => sum + p.trade.capitalRequired, 0);
   const totalEV = positions.reduce((sum, p) => sum + p.trade.scenarioAnalysis.expectedValue, 0);
   const totalMaxLoss = positions.reduce((sum, p) => sum + p.trade.riskMetrics.maxLoss, 0);
 
-  // Generate exposure summary
   const exposureSummary = positions.map(p => {
-    const event = seedEvents.find(e => e.id === p.eventId);
+    const event = allEvents.find(e => e.id === p.eventId);
     if (!event) return null;
-    const topImpact = event.impacts[0];
     const isLong = p.trade.legs.some(l => l.action === 'buy');
     return `${isLong ? 'Long' : 'Short'} ${event.name.toLowerCase()}`;
   }).filter(Boolean);
 
-  const eventIds = seedEvents.map(e => e.id);
+  const eventIds = allEvents.map(e => e.id);
 
   return (
     <MainLayout showTopBar={false}>
@@ -48,30 +46,30 @@ export default function PortfolioPage() {
           <div className="space-y-6">
             {/* Summary Cards */}
             <div className="grid grid-cols-4 gap-4">
-              <div className="bg-surface border border-border rounded-lg p-4">
-                <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1">Positions</div>
+              <div className="bg-surface rounded-lg p-4">
+                <div className="text-xs text-text-tertiary mb-1">Positions</div>
                 <div className="number text-lg font-semibold text-text-primary">{positions.length}</div>
               </div>
-              <div className="bg-surface border border-border rounded-lg p-4">
-                <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1">Capital Deployed</div>
+              <div className="bg-surface rounded-lg p-4">
+                <div className="text-xs text-text-tertiary mb-1">Capital Deployed</div>
                 <div className="number text-lg font-semibold text-text-primary">{formatCurrency(totalCapital)}</div>
               </div>
-              <div className="bg-surface border border-border rounded-lg p-4">
-                <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1">Expected Value</div>
+              <div className="bg-surface rounded-lg p-4">
+                <div className="text-xs text-text-tertiary mb-1">Expected Value</div>
                 <div className={cn('number text-lg font-semibold', totalEV >= 0 ? 'text-positive' : 'text-negative')}>
                   {totalEV > 0 ? '+' : ''}{formatCurrency(totalEV)}
                 </div>
               </div>
-              <div className="bg-surface border border-border rounded-lg p-4">
-                <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-1">Max Loss</div>
+              <div className="bg-surface rounded-lg p-4">
+                <div className="text-xs text-text-tertiary mb-1">Max Loss</div>
                 <div className="number text-lg font-semibold text-negative">{formatCurrency(totalMaxLoss)}</div>
               </div>
             </div>
 
             {/* Exposure Summary */}
             {exposureSummary.length > 0 && (
-              <div className="bg-surface border border-border rounded-lg p-4">
-                <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-2">Net Exposure</div>
+              <div className="bg-surface rounded-lg p-4">
+                <div className="text-xs text-text-tertiary mb-2">Net Exposure</div>
                 <p className="text-sm text-text-secondary">
                   Your portfolio is {exposureSummary.join(', ')}.
                 </p>
@@ -79,22 +77,22 @@ export default function PortfolioPage() {
             )}
 
             {/* Positions Table */}
-            <div className="bg-surface border border-border rounded-lg overflow-hidden">
+            <div className="bg-surface rounded-lg overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border">
-                    <th className="text-left text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Event</th>
-                    <th className="text-left text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Legs</th>
-                    <th className="text-right text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Capital</th>
-                    <th className="text-right text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">If Yes</th>
-                    <th className="text-right text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">If No</th>
-                    <th className="text-right text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">EV</th>
-                    <th className="text-right text-[10px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5"></th>
+                    <th className="text-left text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Event</th>
+                    <th className="text-left text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Legs</th>
+                    <th className="text-right text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">Capital</th>
+                    <th className="text-right text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">If Yes</th>
+                    <th className="text-right text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">If No</th>
+                    <th className="text-right text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5">EV</th>
+                    <th className="text-right text-[11px] uppercase tracking-wider text-text-muted font-medium px-4 py-2.5"></th>
                   </tr>
                 </thead>
                 <tbody>
                   {positions.map((pos) => {
-                    const event = seedEvents.find(e => e.id === pos.eventId);
+                    const event = allEvents.find(e => e.id === pos.eventId);
                     return (
                       <tr key={pos.eventId} className="border-b border-border/50 hover:bg-surface-2 transition-colors">
                         <td className="px-4 py-3">
@@ -103,7 +101,7 @@ export default function PortfolioPage() {
                         <td className="px-4 py-3">
                           <div className="flex gap-1 flex-wrap">
                             {pos.trade.legs.map((leg, i) => (
-                              <span key={i} className="text-[9px] px-1.5 py-0.5 bg-background rounded text-text-muted">
+                              <span key={i} className="text-[11px] px-1.5 py-0.5 bg-surface-2 rounded text-text-muted">
                                 {leg.action === 'buy' ? 'L' : 'S'} {leg.ticker}
                               </span>
                             ))}
@@ -145,17 +143,17 @@ export default function PortfolioPage() {
             </div>
 
             {/* Correlation Matrix */}
-            <div className="bg-surface border border-border rounded-lg p-4">
-              <div className="text-[10px] uppercase tracking-wider text-text-muted font-medium mb-3">Event Correlation Matrix</div>
+            <div className="bg-surface rounded-lg p-4">
+              <div className="text-xs text-text-tertiary mb-3">Event Correlation Matrix</div>
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr>
-                      <th className="text-left text-[9px] text-text-muted px-2 py-1.5 w-32"></th>
+                      <th className="text-left text-[11px] text-text-muted px-2 py-1.5 w-32"></th>
                       {eventIds.map(id => {
-                        const ev = seedEvents.find(e => e.id === id);
+                        const ev = allEvents.find(e => e.id === id);
                         return (
-                          <th key={id} className="text-center text-[9px] text-text-muted px-1 py-1.5 w-16">
+                          <th key={id} className="text-center text-[11px] text-text-muted px-1 py-1.5 w-16">
                             <div className="truncate w-16" title={ev?.name}>{ev?.name.split(' ').slice(0, 2).join(' ')}</div>
                           </th>
                         );
@@ -164,15 +162,15 @@ export default function PortfolioPage() {
                   </thead>
                   <tbody>
                     {eventIds.map(rowId => {
-                      const rowEvent = seedEvents.find(e => e.id === rowId);
+                      const rowEvent = allEvents.find(e => e.id === rowId);
                       return (
                         <tr key={rowId}>
-                          <td className="text-[9px] text-text-muted px-2 py-1 truncate max-w-[128px]" title={rowEvent?.name}>
+                          <td className="text-[11px] text-text-muted px-2 py-1 truncate max-w-[128px]" title={rowEvent?.name}>
                             {rowEvent?.name.split(' ').slice(0, 3).join(' ')}
                           </td>
                           {eventIds.map(colId => {
                             if (rowId === colId) {
-                              return <td key={colId} className="text-center px-1 py-1"><span className="number text-[9px] text-text-muted">1.00</span></td>;
+                              return <td key={colId} className="text-center px-1 py-1"><span className="number text-[11px] text-text-muted">1.00</span></td>;
                             }
                             const corr = CORRELATIONS[rowId]?.[colId] ?? 0;
                             const intensity = Math.abs(corr);
@@ -180,7 +178,7 @@ export default function PortfolioPage() {
                             return (
                               <td key={colId} className="text-center px-1 py-1">
                                 <span
-                                  className="number text-[9px] inline-block w-10 py-0.5 rounded"
+                                  className="number text-[11px] inline-block w-10 py-0.5 rounded"
                                   style={{ backgroundColor: color, color: intensity > 0.3 ? 'white' : '#6B7280' }}
                                 >
                                   {corr.toFixed(2)}

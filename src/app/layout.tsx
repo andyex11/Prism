@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Impact Trade Engine",
+  title: "Prism",
   description: "Translate macro event views into executable trade recommendations",
 };
 

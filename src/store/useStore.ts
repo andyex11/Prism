@@ -9,12 +9,14 @@ interface AppState {
   positions: PortfolioPosition[];
   categoryFilter: string | null;
   searchQuery: string;
+  livePricesLoaded: boolean;
 
   setActiveEvent: (id: string | null) => void;
   setCategoryFilter: (category: string | null) => void;
   setSearchQuery: (query: string) => void;
   addPosition: (eventId: string, trade: TradeRecommendation) => void;
   removePosition: (eventId: string) => void;
+  fetchLivePrices: () => Promise<void>;
 
   getActiveEvent: () => MacroEvent | undefined;
   getActiveTrade: () => TradeRecommendation | undefined;
@@ -27,6 +29,7 @@ export const useStore = create<AppState>((set, get) => ({
   positions: [],
   categoryFilter: null,
   searchQuery: '',
+  livePricesLoaded: false,
 
   setActiveEvent: (id) => set({ activeEventId: id }),
   setCategoryFilter: (category) => set({ categoryFilter: category }),
@@ -44,6 +47,30 @@ export const useStore = create<AppState>((set, get) => ({
   removePosition: (eventId) => set((state) => ({
     positions: state.positions.filter(p => p.eventId !== eventId),
   })),
+
+  fetchLivePrices: async () => {
+    try {
+      const res = await fetch('/api/kalshi/prices');
+      if (!res.ok) return;
+      const prices = await res.json();
+      set((state) => ({
+        livePricesLoaded: true,
+        events: state.events.map((event) => {
+          const live = prices[event.id];
+          if (!live) return event;
+          return {
+            ...event,
+            kalshiProbability: live.probability,
+            kalshiTicker: live.ticker,
+            kalshiLabel: live.label,
+            kalshiVolume: live.volume,
+          };
+        }),
+      }));
+    } catch (err) {
+      console.error('Failed to fetch live prices:', err);
+    }
+  },
 
   getActiveEvent: () => {
     const { events, activeEventId } = get();

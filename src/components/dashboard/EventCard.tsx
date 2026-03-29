@@ -10,50 +10,72 @@ export default function EventCard({ event }: { event: MacroEvent }) {
   , event.impacts[0]);
 
   const resolution = daysUntil(event.resolutionDate);
+  const displayProb = event.kalshiTicker ? event.kalshiProbability! : event.currentProbability;
 
   return (
     <Link href={`/event/${event.id}`} className="block group">
-      <div className="bg-surface border border-border rounded-lg p-4 transition-all hover:border-border-light hover:bg-surface-2 group-hover:shadow-[0_0_20px_rgba(59,130,246,0.03)]">
-        {/* Header */}
-        <div className="flex items-start justify-between gap-2 mb-3">
-          <div className="flex-1 min-w-0">
-            <span className={cn('text-[10px] uppercase tracking-wider font-medium', getCategoryColor(event.category))}>
+      <div className="bg-surface rounded-lg overflow-hidden transition-all hover:ring-1 hover:ring-border">
+        {/* Image header */}
+        {event.imageUrl && (
+          <div className="relative h-36 overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={event.imageUrl}
+              alt=""
+              className="w-full h-full object-cover opacity-70 group-hover:opacity-80 transition-opacity scale-105 group-hover:scale-100 transition-transform duration-500"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent" />
+            <div className="absolute bottom-2 left-3">
+              <span className={cn('text-[11px] uppercase tracking-wide font-medium', getCategoryColor(event.category))}>
+                {getCategoryLabel(event.category)}
+              </span>
+            </div>
+            <div className="absolute top-2.5 right-3">
+              <div className="text-lg font-semibold number text-text-primary leading-none drop-shadow-lg">
+                {formatProbability(displayProb)}
+              </div>
+              {event.kalshiTicker && (
+                <div className="text-[10px] text-positive mt-0.5 font-medium text-right">Kalshi</div>
+              )}
+            </div>
+          </div>
+        )}
+
+        <div className="p-4 pt-2">
+          {/* Title — category shown in image overlay above, skip if image exists */}
+          {!event.imageUrl && (
+            <span className={cn('text-[11px] uppercase tracking-wide font-medium', getCategoryColor(event.category))}>
               {getCategoryLabel(event.category)}
             </span>
-            <h3 className="text-sm font-medium text-text-primary mt-0.5 leading-snug">{event.name}</h3>
-          </div>
-          <div className="shrink-0 bg-accent/10 border border-accent/20 rounded px-2 py-1">
-            <span className="number text-sm font-semibold text-accent">{formatProbability(event.currentProbability)}</span>
-          </div>
-        </div>
-
-        {/* Top Impact */}
-        <div className="bg-background/50 rounded px-3 py-2 mb-3">
-          <div className="text-[10px] text-text-muted uppercase tracking-wider mb-1">Top Impact</div>
-          <div className="flex items-center justify-between">
-            <span className="number text-xs font-medium text-text-primary">{topImpact.ticker}</span>
-            <span className={cn('number text-xs font-semibold', topImpact.direction === 'positive' ? 'text-positive' : 'text-negative')}>
-              {topImpact.direction === 'positive' ? '+' : '-'}{formatPercent(topImpact.magnitudeEstimate, false)}
-            </span>
-          </div>
-          <div className="text-[10px] text-text-tertiary mt-0.5 truncate">{topImpact.assetName}</div>
-        </div>
-
-        {/* Footer */}
-        <div className="flex items-center justify-between text-[11px]">
-          <div className="flex items-center gap-3">
-            <span className="text-text-tertiary">
-              <span className="text-text-secondary">{event.impacts.length}</span> assets
-            </span>
-            {event.kalshiProbability && event.polymarketProbability && Math.abs(event.kalshiProbability - event.polymarketProbability) > 0.05 && (
-              <span className="text-warning">
-                {formatPercent(Math.abs(event.kalshiProbability - event.polymarketProbability), false)} spread
-              </span>
-            )}
-          </div>
-          {resolution && (
-            <span className="text-text-muted">{resolution}</span>
           )}
+          <h3 className="text-[13px] font-medium text-text-primary leading-snug">{event.name}</h3>
+
+          {/* No image fallback: show prob inline */}
+          {!event.imageUrl && (
+            <div className="flex items-center justify-between mt-2">
+              <div className="text-lg font-semibold number text-text-primary leading-none">
+                {formatProbability(displayProb)}
+              </div>
+              {event.kalshiTicker && (
+                <div className="text-[10px] text-positive font-medium">Kalshi</div>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between mt-3 mb-1">
+            <div className="flex items-center gap-2">
+              <span className="number text-xs font-medium text-text-secondary">{topImpact.ticker}</span>
+              <span className={cn('number text-xs font-semibold', topImpact.direction === 'positive' ? 'text-positive' : 'text-negative')}>
+                {topImpact.direction === 'positive' ? '+' : '-'}{formatPercent(topImpact.magnitudeEstimate, false)}
+              </span>
+            </div>
+            <span className="text-[11px] text-text-muted">{topImpact.assetName}</span>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-text-muted">
+            <span>{event.impacts.length} assets</span>
+            {resolution && <span>{resolution}</span>}
+          </div>
         </div>
       </div>
     </Link>

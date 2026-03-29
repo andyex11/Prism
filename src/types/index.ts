@@ -8,11 +8,14 @@ export interface MacroEvent {
   resolutionDate: string | null;
   currentProbability: number;
   kalshiProbability: number | null;
-  polymarketProbability: number | null;
   probabilityHistory: { timestamp: number; probability: number }[];
   impacts: AssetImpact[];
   relatedEventIds: string[];
   catalysts: string[];
+  imageUrl?: string;
+  kalshiTicker?: string;
+  kalshiLabel?: string;
+  kalshiVolume?: number;
 }
 
 export interface AssetImpact {
@@ -26,6 +29,14 @@ export interface AssetImpact {
   historicalPrecedent: string | null;
 }
 
+export interface MarketSignal {
+  source: string;
+  marketName: string;
+  probability: number;
+  weekChange: number;
+  contextSummary: string;
+}
+
 export interface TradeLeg {
   instrument: 'prediction_market' | 'stock' | 'etf' | 'call_option' | 'put_option' | 'perp_future';
   ticker: string;
@@ -34,6 +45,7 @@ export interface TradeLeg {
   price: number;
   exchange: string;
   rationale: string;
+  tradeXYZAvailable?: boolean;
 }
 
 export interface TradeRecommendation {

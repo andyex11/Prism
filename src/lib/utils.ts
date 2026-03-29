@@ -34,14 +34,14 @@ export function getCategoryLabel(category: string): string {
 
 export function getCategoryColor(category: string): string {
   const colors: Record<string, string> = {
-    monetary_policy: 'text-blue-400',
-    geopolitics: 'text-red-400',
-    elections: 'text-purple-400',
-    trade_policy: 'text-amber-400',
-    commodities: 'text-emerald-400',
-    regulation: 'text-cyan-400',
+    monetary_policy: 'text-blue-300/70',
+    geopolitics: 'text-orange-300/70',
+    elections: 'text-purple-300/70',
+    trade_policy: 'text-amber-300/70',
+    commodities: 'text-teal-300/70',
+    regulation: 'text-indigo-300/70',
   };
-  return colors[category] || 'text-gray-400';
+  return colors[category] || 'text-text-tertiary';
 }
 
 export function getDirectionColor(direction: 'positive' | 'negative'): string {
@@ -60,7 +60,7 @@ export function daysUntil(dateStr: string | null): string | null {
   if (diff < 0) return 'Expired';
   if (diff === 0) return 'Today';
   if (diff === 1) return '1 day';
-  return `${diff} days`;
+  return `${diff}d`;
 }
 
 export function getInstrumentLabel(instrument: string): string {

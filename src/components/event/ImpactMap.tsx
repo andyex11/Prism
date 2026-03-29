@@ -208,8 +208,8 @@ export default function ImpactMap({ impacts, scenario }: Props) {
             </p>
           )}
           <div className="flex items-center gap-1 mt-1.5">
-            <span className="text-[9px] text-text-muted">Confidence:</span>
-            <span className={cn('text-[9px] font-medium',
+            <span className="text-[10px] text-text-muted">Confidence:</span>
+            <span className={cn('text-[10px] font-medium',
               tooltip.impact.confidence === 'high' ? 'text-positive' :
               tooltip.impact.confidence === 'medium' ? 'text-warning' : 'text-text-muted'
             )}>

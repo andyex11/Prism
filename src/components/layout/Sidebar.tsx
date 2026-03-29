@@ -28,17 +28,21 @@ export default function Sidebar() {
   return (
     <aside className="w-60 h-full bg-surface border-r border-border flex flex-col shrink-0">
       {/* Logo */}
-      <div className="px-4 py-4 border-b border-border">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-md bg-accent flex items-center justify-center">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M7 1L13 4V10L7 13L1 10V4L7 1Z" fill="white" fillOpacity="0.9"/>
-            </svg>
-          </div>
-          <div>
-            <div className="text-sm font-semibold text-text-primary tracking-tight">Impact Trade</div>
-            <div className="text-[10px] text-text-tertiary uppercase tracking-widest">Engine</div>
-          </div>
+      <div className="px-5 py-5 border-b border-border">
+        <div className="flex items-center gap-3">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            {/* Incoming beam */}
+            <line x1="0" y1="16" x2="9.5" y2="16" stroke="var(--color-accent)" strokeWidth="2" strokeOpacity="0.6" strokeLinecap="round"/>
+            {/* Prism body */}
+            <path d="M16 3L27 27H5L16 3Z" fill="var(--color-accent)" fillOpacity="0.15" stroke="var(--color-accent)" strokeWidth="1.5" strokeLinejoin="round"/>
+            {/* Inner highlight */}
+            <path d="M16 9L22 24H10L16 9Z" fill="var(--color-accent)" fillOpacity="0.1"/>
+            {/* Refracted beams */}
+            <line x1="22" y1="15.5" x2="32" y2="10" stroke="var(--color-accent)" strokeWidth="2" strokeOpacity="0.9" strokeLinecap="round"/>
+            <line x1="22.5" y1="17" x2="32" y2="17" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.55" strokeLinecap="round"/>
+            <line x1="22" y1="18.5" x2="32" y2="24" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.3" strokeLinecap="round"/>
+          </svg>
+          <span className="text-xl font-medium text-text-primary tracking-tight">prism</span>
         </div>
       </div>
 
@@ -69,22 +73,25 @@ export default function Sidebar() {
         <div className="text-[10px] uppercase tracking-wider text-text-tertiary font-medium mb-2">Active Events</div>
       </div>
       <div className="flex-1 overflow-y-auto px-2 space-y-0.5">
-        {events.slice(0, 6).map((event) => (
-          <Link
-            key={event.id}
-            href={`/event/${event.id}`}
-            className={cn(
-              'block px-3 py-2 rounded-md transition-colors hover:bg-surface-2 group',
-              pathname === `/event/${event.id}` && 'bg-surface-2'
-            )}
-          >
-            <div className="text-xs text-text-secondary group-hover:text-text-primary truncate">{event.name}</div>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="number text-[11px] text-accent font-medium">{formatProbability(event.currentProbability)}</span>
-              <span className="text-[10px] text-text-muted">{event.impacts.length} assets</span>
-            </div>
-          </Link>
-        ))}
+        {events.slice(0, 6).map((event) => {
+          const displayProb = event.kalshiTicker ? event.kalshiProbability! : event.currentProbability;
+          return (
+            <Link
+              key={event.id}
+              href={`/event/${event.id}`}
+              className={cn(
+                'block px-3 py-2 rounded-md transition-colors hover:bg-surface-2 group',
+                pathname === `/event/${event.id}` && 'bg-surface-2'
+              )}
+            >
+              <div className="text-xs text-text-secondary group-hover:text-text-primary truncate">{event.name}</div>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="number text-[11px] text-accent font-medium">{formatProbability(displayProb)}</span>
+                <span className="text-[11px] text-text-muted">{event.impacts.length} assets</span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Mini Portfolio */}

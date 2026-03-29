@@ -13,6 +13,7 @@ export default function TopBar() {
   const setSearchQuery = useStore((s) => s.setSearchQuery);
   const categoryFilter = useStore((s) => s.categoryFilter);
   const setCategoryFilter = useStore((s) => s.setCategoryFilter);
+  const livePricesLoaded = useStore((s) => s.livePricesLoaded);
 
   return (
     <div className="h-12 border-b border-border bg-surface flex items-center px-4 gap-4 shrink-0">
@@ -51,10 +52,12 @@ export default function TopBar() {
 
       {/* Right side */}
       <div className="ml-auto flex items-center gap-3">
-        <div className="flex items-center gap-1.5">
-          <div className="w-1.5 h-1.5 rounded-full bg-positive animate-pulse" />
-          <span className="text-[10px] text-text-tertiary">Live</span>
-        </div>
+        {livePricesLoaded && (
+          <div className="flex items-center gap-1.5">
+            <div className="w-1.5 h-1.5 rounded-full bg-positive" />
+            <span className="text-[11px] text-text-tertiary">Live</span>
+          </div>
+        )}
       </div>
     </div>
   );

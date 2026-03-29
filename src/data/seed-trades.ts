@@ -36,7 +36,7 @@ export const seedTrades: Record<string, TradeRecommendation> = {
   'russia-ukraine-ceasefire': {
     eventId: 'russia-ukraine-ceasefire',
     legs: [
-      { instrument: 'prediction_market', ticker: 'RU-UA-CEASEFIRE', action: 'buy', quantity: 120, price: 0.22, exchange: 'Polymarket', rationale: 'Ceasefire contract at 22c offers strong asymmetry. $1 payout if ceasefire achieved. Low cost of entry.' },
+      { instrument: 'prediction_market', ticker: 'RU-UA-CEASEFIRE', action: 'buy', quantity: 120, price: 0.22, exchange: 'Kalshi', rationale: 'Ceasefire contract at 22c offers strong asymmetry. $1 payout if ceasefire achieved. Low cost of entry.' },
       { instrument: 'etf', ticker: 'EWG', action: 'buy', quantity: 80, price: 29.40, exchange: 'NYSE', rationale: 'German equities are the biggest beneficiary of peace in Europe. Industrial sector recovery from energy crisis.' },
       { instrument: 'etf', ticker: 'LMT', action: 'short', quantity: 10, price: 468.50, exchange: 'NYSE', rationale: 'Short Lockheed as peace trade. Defense premium would unwind. Pair trade against long Europe.' },
       { instrument: 'etf', ticker: 'WEAT', action: 'short', quantity: 100, price: 5.85, exchange: 'NYSE', rationale: 'Short wheat on Black Sea corridor reopening. Ukraine grain exports would flood market.' },
@@ -84,7 +84,7 @@ export const seedTrades: Record<string, TradeRecommendation> = {
   'oil-above-120': {
     eventId: 'oil-above-120',
     legs: [
-      { instrument: 'prediction_market', ticker: 'OIL-ABOVE-120', action: 'buy', quantity: 150, price: 0.15, exchange: 'Polymarket', rationale: 'Oil $120+ contract at just 15c. Extreme asymmetry — pays $1 if triggered. Low probability but massive payoff.' },
+      { instrument: 'prediction_market', ticker: 'OIL-ABOVE-120', action: 'buy', quantity: 150, price: 0.15, exchange: 'Kalshi', rationale: 'Oil $120+ contract at just 15c. Extreme asymmetry — pays $1 if triggered. Low probability but massive payoff.' },
       { instrument: 'etf', ticker: 'XOP', action: 'buy', quantity: 60, price: 134.20, exchange: 'NYSE', rationale: 'E&P ETF has highest operating leverage to oil price. Small producers see 3-5x earnings growth above $100.' },
       { instrument: 'etf', ticker: 'JETS', action: 'short', quantity: 80, price: 19.40, exchange: 'NYSE', rationale: 'Short airlines as fuel costs devastate margins. Fuel is 25-35% of operating costs. No hedge protection at this level.' },
       { instrument: 'call_option', ticker: 'XLE 100C Dec26', action: 'buy', quantity: 25, price: 5.60, exchange: 'CBOE', rationale: 'Energy sector call options for leveraged upside. Defined risk with huge payoff if oil spikes.' },

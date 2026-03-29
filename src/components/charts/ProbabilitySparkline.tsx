@@ -1,5 +1,6 @@
 'use client';
 
+import { useId } from 'react';
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from 'recharts';
 import { formatProbability } from '@/lib/utils';
 
@@ -18,11 +19,13 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: Array<
 }
 
 export default function ProbabilitySparkline({ data, height = 60 }: Props) {
+  const gradientId = useId();
+
   return (
     <ResponsiveContainer width="100%" height={height}>
       <AreaChart data={data} margin={{ top: 2, right: 0, left: 0, bottom: 2 }}>
         <defs>
-          <linearGradient id="sparkGradient" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.3} />
             <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
           </linearGradient>
@@ -33,7 +36,7 @@ export default function ProbabilitySparkline({ data, height = 60 }: Props) {
           dataKey="probability"
           stroke="#3B82F6"
           strokeWidth={1.5}
-          fill="url(#sparkGradient)"
+          fill={`url(#${gradientId})`}
           dot={false}
           activeDot={{ r: 3, fill: '#3B82F6', stroke: '#0A0A0F', strokeWidth: 2 }}
         />
